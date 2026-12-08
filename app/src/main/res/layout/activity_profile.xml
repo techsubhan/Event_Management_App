@@ -281,7 +281,7 @@
             </LinearLayout>
 
             <Button
-                android:id="@+id/btnLogOut"
+                android:id="@+id/menuLogOut"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:layout_marginTop="20dp"

@@ -87,5 +87,14 @@
     <string name="reset_link_sent">Reset link sent — check your inbox and spam folder.</string>
 
     <string name="payment_methods">Payment Methods</string>
+    <string-array name="event_categories">
+        <item>Select category</item>
+        <item>Music</item>
+        <item>Tech</item>
+        <item>Food</item>
+        <item>Weddings</item>
+        <item>Sports</item>
+    </string-array>
+    <string name="search_events_list">Search events…</string>
 
 </resources>
