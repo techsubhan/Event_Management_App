@@ -34,16 +34,36 @@ public class UpcomingEventsAdapter extends RecyclerView.Adapter<UpcomingEventsAd
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-        EventItem event = events.get(position);
+        final EventItem event = events.get(position);
         holder.tvRowTitle.setText(event.title);
-        holder.tvRowMeta.setText(event.meta);
-        holder.imgRowEvent.setImageResource(event.image);
+        holder.tvRowMeta.setText(event.date + " · " + event.venue);
+        if (event.imageUri != null) {
+            holder.imgRowEvent.setImageURI(android.net.Uri.parse(event.imageUri));
+        } else {
+            holder.imgRowEvent.setImageResource(event.image);
+        }
 
         // Click on a row -> Event Details screen
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                context.startActivity(new Intent(context, EventDetailsActivity.class));
+                Intent intent = new Intent(context, EventDetailsActivity.class);
+                intent.putExtra("title", event.title);
+                intent.putExtra("category", event.category);
+                intent.putExtra("date", event.date);
+                intent.putExtra("time", event.time);
+                intent.putExtra("venue", event.venue);
+                intent.putExtra("price", event.price);
+                intent.putExtra("image", event.image);
+                intent.putExtra("imageUri", event.imageUri);
+                intent.putExtra("gallery", event.gallery);
+                intent.putStringArrayListExtra("imageUris",
+                        new java.util.ArrayList<>(event.imageUris));
+                intent.putExtra("description", event.description);
+                intent.putExtra("organiser", event.organiser);
+                intent.putExtra("isMine", event.isMine);
+                intent.putExtra("inviteOnly", event.inviteOnly);
+                context.startActivity(intent);
             }
         });
     }

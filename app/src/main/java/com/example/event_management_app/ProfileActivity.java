@@ -4,7 +4,9 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.TextView;
 import android.widget.Toast;
+
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,13 +19,15 @@ public class ProfileActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EventData.init(this);
+        TicketData.init(this);
         setContentView(R.layout.activity_profile);
 
-        // Edit Profile: comes in the functionality step
+        // Edit Profile -> Edit Profile screen
         findViewById(R.id.btnEditProfile).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                showMessage("Edit profile will be added in the functionality step");
+                startActivity(new Intent(ProfileActivity.this, EditProfileActivity.class));
             }
         });
 
@@ -31,26 +35,40 @@ public class ProfileActivity extends AppCompatActivity {
         findViewById(R.id.menuMyEvents).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(ProfileActivity.this, EventListActivity.class));
-                finish();
+                startActivity(new Intent(ProfileActivity.this, MyEventsActivity.class));
             }
         });
         findViewById(R.id.menuNotifications).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                showMessage("You have 2 new notifications");
+                com.google.android.material.bottomsheet.BottomSheetDialog sheet =
+                        new com.google.android.material.bottomsheet.BottomSheetDialog(
+                                ProfileActivity.this);
+                android.view.View sheetView = getLayoutInflater()
+                        .inflate(R.layout.bottom_sheet_notifications, null);
+                sheet.setContentView(sheetView);
+                final com.google.android.material.bottomsheet.BottomSheetDialog finalSheet = sheet;
+                sheetView.findViewById(R.id.btnNotificationsClose)
+                        .setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View v) {
+                                finalSheet.dismiss();
+                            }
+                        });
+                sheet.show();
             }
         });
         findViewById(R.id.menuPaymentMethods).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                showMessage("Payment methods will be added in the functionality step");
+                startActivity(new Intent(ProfileActivity.this, PaymentMethodsActivity.class));
             }
         });
+
         findViewById(R.id.menuHelpSupport).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                showMessage("Help & support will be added in the functionality step");
+                startActivity(new Intent(ProfileActivity.this, HelpSupportActivity.class));
             }
         });
 
@@ -88,7 +106,21 @@ public class ProfileActivity extends AppCompatActivity {
         });
     }
 
-    private void showMessage(String message) {
-        Toast.makeText(ProfileActivity.this, message, Toast.LENGTH_SHORT).show();
+    @Override
+    protected void onResume() {
+        // Real numbers: joined = my bookings, hosted = my events,
+        // upcoming = bookings whose date has not passed
+        ((TextView) findViewById(R.id.tvStatJoined))
+                .setText(String.valueOf(TicketData.getAll().size()));
+        ((TextView) findViewById(R.id.tvStatHosted))
+                .setText(String.valueOf(EventData.getMyEvents().size()));
+        ((TextView) findViewById(R.id.tvStatUpcoming))
+                .setText(String.valueOf(TicketData.getUpcoming().size()));
+        super.onResume();
+        // Show the latest name and email, for example after editing the profile
+        TextView tvUserName = findViewById(R.id.tvUserName);
+        TextView tvUserEmail = findViewById(R.id.tvUserEmail);
+        tvUserName.setText(UserData.name);
+        tvUserEmail.setText(UserData.email);
     }
 }

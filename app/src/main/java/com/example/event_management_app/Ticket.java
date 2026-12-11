@@ -10,6 +10,7 @@ public class Ticket {
     public String bookingId;
     public String guests;
     public int image;
+    public String imageUri;
 
     public Ticket(String eventTitle, String date, String time, String venue,
                   String bookingId, String guests, int image) {
@@ -20,5 +21,6 @@ public class Ticket {
         this.bookingId = bookingId;
         this.guests = guests;
         this.image = image;
+        this.imageUri = null;
     }
 }

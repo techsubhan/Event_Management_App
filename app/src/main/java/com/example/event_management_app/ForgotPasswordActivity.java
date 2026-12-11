@@ -3,6 +3,8 @@ package com.example.event_management_app;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.util.Patterns;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,7 +16,8 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_forgot_password);
 
-        TextView tvResetSent = findViewById(R.id.tvResetSent);
+        final TextView tvResetSent = findViewById(R.id.tvResetSent);
+        final EditText etEmail = findViewById(R.id.etEmail);
 
         // Back arrow -> previous screen
         findViewById(R.id.btnBack).setOnClickListener(new View.OnClickListener() {
@@ -28,6 +31,13 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         findViewById(R.id.btnSendResetLink).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                String email = etEmail.getText().toString().trim();
+                if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                    etEmail.setError("Please enter a correct email");
+                    etEmail.requestFocus();
+                    return;
+                }
+                tvResetSent.setText("Reset link sent to " + email);
                 tvResetSent.setVisibility(View.VISIBLE);
             }
         });

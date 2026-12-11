@@ -6,6 +6,7 @@ import android.text.method.HideReturnsTransformationMethod;
 import android.text.method.PasswordTransformationMethod;
 import android.view.View;
 import android.widget.EditText;
+import android.util.Patterns;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,7 +21,7 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        EditText etEmail = findViewById(R.id.etEmail);
+        final EditText etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
 
         // Eye button: show / hide the password
@@ -38,10 +39,26 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
 
-        // Sign In -> Dashboard (the sign-in screens are closed behind it)
+        // Sign In: first check email and password, then go to Dashboard
         findViewById(R.id.btnSignIn).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                String email = etEmail.getText().toString().trim();
+                String password = etPassword.getText().toString();
+
+                if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                    etEmail.setError("Please enter a correct email");
+                    etEmail.requestFocus();
+                    return;
+                }
+                if (password.length() < 6) {
+                    etPassword.setError("Password must be at least 6 characters");
+                    etPassword.requestFocus();
+                    return;
+                }
+
+                UserData.email = email;
+                Toast.makeText(LoginActivity.this, "Welcome back!", Toast.LENGTH_SHORT).show();
                 Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
@@ -69,7 +86,7 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Toast.makeText(LoginActivity.this,
-                        "Google sign-in will be added in the functionality step",
+                        "Google sign-in needs Google setup. Please sign in with email.",
                         Toast.LENGTH_SHORT).show();
             }
         });

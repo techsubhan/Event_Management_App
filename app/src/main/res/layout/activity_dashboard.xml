@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingStart="20dp"
-            android:paddingTop="20dp"
+            android:paddingTop="52dp"
             android:paddingEnd="20dp"
             android:paddingBottom="16dp">
 
@@ -66,29 +66,25 @@
 
                 <ImageView
                     android:id="@+id/btnNotifications"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="10dp"
                     android:contentDescription="@string/notifications"
                     android:src="@drawable/ic_notifications" />
 
             </LinearLayout>
-
-            <!-- Search -->
-            <EditText
-                android:id="@+id/etSearch"
+            <TextView
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="18dp"
-                android:background="@drawable/bg_edit_text"
-                android:drawableStart="@drawable/ic_search"
-                android:drawablePadding="8dp"
-                android:hint="@string/search_events"
-                android:inputType="text"
-                android:paddingStart="14dp"
-                android:paddingEnd="14dp"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_hint"
-                android:textSize="14sp" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Find it. Book it. Live it."
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp"
+                android:textStyle="italic" />
+
 
             <!-- Categories -->
             <TextView
@@ -112,6 +108,7 @@
                     android:orientation="horizontal">
 
                     <TextView
+                        android:id="@+id/chipAll"
                         android:layout_width="wrap_content"
                         android:layout_height="38dp"
                         android:background="@drawable/bg_chip_selected"
@@ -123,6 +120,7 @@
                         android:textSize="14sp" />
 
                     <TextView
+                        android:id="@+id/chipMusic"
                         android:layout_width="wrap_content"
                         android:layout_height="38dp"
                         android:layout_marginStart="8dp"
@@ -135,6 +133,7 @@
                         android:textSize="14sp" />
 
                     <TextView
+                        android:id="@+id/chipTech"
                         android:layout_width="wrap_content"
                         android:layout_height="38dp"
                         android:layout_marginStart="8dp"
@@ -147,6 +146,7 @@
                         android:textSize="14sp" />
 
                     <TextView
+                        android:id="@+id/chipFood"
                         android:layout_width="wrap_content"
                         android:layout_height="38dp"
                         android:layout_marginStart="8dp"
@@ -159,6 +159,7 @@
                         android:textSize="14sp" />
 
                     <TextView
+                        android:id="@+id/chipWeddings"
                         android:layout_width="wrap_content"
                         android:layout_height="38dp"
                         android:layout_marginStart="8dp"
@@ -230,6 +231,7 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/tvFeaturedDay"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="14"
@@ -238,6 +240,7 @@
                             android:textStyle="bold" />
 
                         <TextView
+                            android:id="@+id/tvFeaturedMonth"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="NOV"
@@ -278,6 +281,7 @@
                             android:src="@drawable/ic_location" />
 
                         <TextView
+                            android:id="@+id/tvFeaturedVenue"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="5dp"
@@ -295,6 +299,7 @@
                         android:orientation="horizontal">
 
                         <TextView
+                            android:id="@+id/tvFeaturedPrice"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Rs 1,500"
@@ -316,6 +321,7 @@
                             android:layout_weight="1" />
 
                         <TextView
+                            android:id="@+id/tvFeaturedCategory"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_chip_unselected"

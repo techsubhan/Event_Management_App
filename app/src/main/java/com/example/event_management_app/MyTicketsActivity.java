@@ -15,8 +15,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
 
-import java.util.ArrayList;
-import java.util.List;
 
 public class MyTicketsActivity extends AppCompatActivity {
 
@@ -24,10 +22,13 @@ public class MyTicketsActivity extends AppCompatActivity {
     private TextView tabPast;
     private RecyclerView rvMyTickets;
     private TextView tvNoTickets;
+    private TicketsAdapter ticketsAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EventData.init(this);
+        TicketData.init(this);
         setContentView(R.layout.activity_my_tickets);
 
         tabUpcoming = findViewById(R.id.tabUpcoming);
@@ -35,16 +36,10 @@ public class MyTicketsActivity extends AppCompatActivity {
         rvMyTickets = findViewById(R.id.rvMyTickets);
         tvNoTickets = findViewById(R.id.tvNoTickets);
 
-        // Booked tickets list (the 2 tickets from the design)
+        // Booked tickets list. New bookings also come here.
         rvMyTickets.setLayoutManager(new LinearLayoutManager(this));
-        List<Ticket> tickets = new ArrayList<>();
-        tickets.add(new Ticket("Neon Nights Music Fest", "Sat, Nov 14", "7:00 PM",
-                "Alhamra Arts Council", "EVT-2026-0142", "2 · General",
-                R.drawable.photo_neon_nights));
-        tickets.add(new Ticket("Ayesha & Daniyal — Walima", "Sat, Dec 05", "8:00 PM",
-                "The Nishat Hotel, Gulberg", "EVT-2026-0207", "4 · Family",
-                R.drawable.photo_walima));
-        rvMyTickets.setAdapter(new TicketsAdapter(this, tickets));
+        ticketsAdapter = new TicketsAdapter(this, TicketData.getUpcoming());
+        rvMyTickets.setAdapter(ticketsAdapter);
 
         // Tabs: Upcoming / Past
         tabUpcoming.setOnClickListener(new View.OnClickListener() {
@@ -84,6 +79,15 @@ public class MyTicketsActivity extends AppCompatActivity {
         });
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Show the latest tickets, for example after a new booking
+        ticketsAdapter = new TicketsAdapter(this, TicketData.getUpcoming());
+        rvMyTickets.setAdapter(ticketsAdapter);
+        selectTab(true);
+    }
+
     // Switch the tab colours and show / hide the list
     private void selectTab(boolean upcoming) {
         tabUpcoming.setBackgroundResource(upcoming ? R.drawable.bg_chip_selected : R.drawable.bg_chip_unselected);
@@ -93,14 +97,18 @@ public class MyTicketsActivity extends AppCompatActivity {
         tabPast.setTextColor(ContextCompat.getColor(this,
                 upcoming ? R.color.text_secondary : R.color.white));
 
-        if (upcoming) {
+        java.util.List<Ticket> list = upcoming
+                ? TicketData.getUpcoming() : TicketData.getPast();
+        ticketsAdapter.setTickets(list);
+        if (list.isEmpty()) {
+            rvMyTickets.setVisibility(View.GONE);
+            tvNoTickets.setText(upcoming
+                    ? "You have not booked any tickets yet."
+                    : "No past tickets yet.");
+            tvNoTickets.setVisibility(View.VISIBLE);
+        } else {
             rvMyTickets.setVisibility(View.VISIBLE);
             tvNoTickets.setVisibility(View.GONE);
-        } else {
-            // There are no past tickets yet
-            rvMyTickets.setVisibility(View.GONE);
-            tvNoTickets.setText("No past tickets yet.");
-            tvNoTickets.setVisibility(View.VISIBLE);
         }
     }
 }

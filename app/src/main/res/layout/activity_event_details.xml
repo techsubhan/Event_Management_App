@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
@@ -19,20 +20,53 @@
                 android:layout_width="match_parent"
                 android:layout_height="260dp">
 
-                <ImageView
-                    android:id="@+id/imgEvent"
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvPhotos"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:contentDescription="@null"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/photo_neon_nights" />
+                    android:layout_height="match_parent" />
+
+                <TextView
+                    android:id="@+id/btnShare"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="48dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@drawable/bg_date_badge"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingStart="14dp"
+                    android:paddingTop="9dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="9dp"
+                    android:text="Share"
+                    android:textColor="@color/colorAccent"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvPhotoCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:layout_margin="16dp"
+                    android:background="@drawable/bg_date_badge"
+                    android:paddingStart="10dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="4dp"
+                    android:text="1 / 3"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
 
                 <ImageView
                     android:id="@+id/btnBack"
                     android:layout_width="38dp"
                     android:layout_height="38dp"
                     android:layout_gravity="top|start"
-                    android:layout_margin="16dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="48dp"
                     android:background="@drawable/bg_date_badge"
                     android:contentDescription="@null"
                     android:padding="8dp"
@@ -47,6 +81,7 @@
                 android:padding="20dp">
 
                                 <LinearLayout
+                    android:id="@+id/llRating"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="14dp"
@@ -71,6 +106,7 @@
                         android:layout_weight="1" />
 
                     <TextView
+                        android:id="@+id/tvRating"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="★ 4.8"
@@ -79,9 +115,10 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvReviewsLink"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text=" · 320 reviews"
+                        android:text=" · 320 reviews ›"
                         android:textColor="@color/text_secondary"
                         android:textSize="14sp" />
 
@@ -145,6 +182,7 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/llVenue"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
@@ -157,18 +195,47 @@
                         android:contentDescription="@null"
                         android:src="@drawable/ic_location" />
 
-                    <TextView
-                        android:id="@+id/tvEventVenue"
+                    <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
-                        android:text="Alhamra Arts Council, Mall Road, Lahore"
-                        android:textColor="@color/text_primary"
-                        android:textSize="14sp" />
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvEventVenue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Alhamra Arts Council"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:text="Tap to open in Google Maps"
+                            android:textColor="@color/colorAccent"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Directions"
+                        android:textColor="@color/colorAccent"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
 
                 </LinearLayout>
 
                                 <LinearLayout
+                    android:id="@+id/llGoing"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
@@ -262,6 +329,7 @@
                     android:orientation="horizontal">
 
                     <TextView
+                        android:id="@+id/tvOrganiserInitials"
                         android:layout_width="44dp"
                         android:layout_height="44dp"
                         android:background="@drawable/bg_circle_accent"
@@ -320,7 +388,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Ticket price"
+                android:text="Price"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
 
@@ -340,6 +408,7 @@
             android:layout_width="170dp"
             android:layout_height="50dp"
             android:background="@drawable/bg_button_primary"
+                    app:backgroundTint="@null"
             android:text="@string/book_ticket"
             android:textAllCaps="false"
             android:textColor="@color/white"

@@ -15,7 +15,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="20dp"
+            android:paddingTop="52dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -80,7 +83,8 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="12"
+                            android:id="@+id/tvStatJoined"
+                            android:text="0"
                             android:textColor="@color/text_primary"
                             android:textSize="18sp"
                             android:textStyle="bold" />
@@ -105,7 +109,8 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="5"
+                            android:id="@+id/tvStatHosted"
+                            android:text="0"
                             android:textColor="@color/text_primary"
                             android:textSize="18sp"
                             android:textStyle="bold" />
@@ -130,7 +135,8 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="3"
+                            android:id="@+id/tvStatUpcoming"
+                            android:text="0"
                             android:textColor="@color/text_primary"
                             android:textSize="18sp"
                             android:textStyle="bold" />
@@ -153,6 +159,7 @@
                     android:layout_height="42dp"
                     android:layout_marginTop="14dp"
                     android:background="@drawable/bg_button_white"
+                    app:backgroundTint="@null"
                     android:paddingStart="22dp"
                     android:paddingEnd="22dp"
                     android:text="@string/edit_profile"
@@ -209,16 +216,6 @@
                         android:textColor="@color/text_primary"
                         android:textSize="15sp" />
 
-                    <TextView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:background="@drawable/bg_circle_accent"
-                        android:gravity="center"
-                        android:text="2"
-                        android:textColor="@color/white"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
                 </LinearLayout>
 
                 <View
@@ -266,30 +263,21 @@
                     android:layout_marginEnd="14dp"
                     android:background="@color/stroke" />
 
-<TextView
-                    android:id="@+id/menuSettings"
+                <TextView
+                    android:id="@+id/menuLogOut"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
-                    android:drawableStart="@drawable/ic_person"
+                    android:drawableStart="@drawable/ic_logout"
                     android:drawablePadding="12dp"
                     android:gravity="center_vertical"
                     android:paddingStart="14dp"
-                    android:text="@string/settings"
-                    android:textColor="@color/text_primary"
+                    android:text="@string/log_out"
+                    android:textColor="@color/colorAccent"
                     android:textSize="15sp" />
 
             </LinearLayout>
 
-            <Button
-                android:id="@+id/menuLogOut"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/bg_button_white"
-                android:text="@string/log_out"
-                android:textAllCaps="false"
-                android:textColor="@color/colorAccent"
-                android:textSize="16sp" />
+            
 
         </LinearLayout>
 

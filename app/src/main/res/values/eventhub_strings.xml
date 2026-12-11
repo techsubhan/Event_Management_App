@@ -12,11 +12,11 @@
     <string name="sign_in_subtitle">Sign in to see your events and tickets.</string>
     <string name="sign_up">Sign Up</string>
     <string name="sign_up_subtitle">Create an account to get started</string>
-    <string name="full_name">Full Name</string>
-    <string name="email_address">Email Address</string>
+    <string name="full_name">Full name</string>
+    <string name="email_address">Email</string>
     <string name="phone_number">Phone Number</string>
     <string name="password">Password</string>
-    <string name="confirm_password">Confirm Password</string>
+    <string name="confirm_password">Confirm password</string>
     <string name="forgot_password">Forgot Password?</string>
     <string name="continue_with_google">Continue with Google</string>
     <string name="or_continue_with">or continue with</string>
@@ -48,12 +48,12 @@
 
     <!-- Create event -->
     <string name="create_event">Create Event</string>
-    <string name="event_title">Event Title</string>
+    <string name="event_title">Event title</string>
     <string name="event_category">Category</string>
     <string name="event_date">Date</string>
     <string name="event_time">Time</string>
-    <string name="event_venue">Venue</string>
-    <string name="event_price">Ticket Price (Rs)</string>
+    <string name="event_venue">Location</string>
+    <string name="event_price">Ticket price (Rs)</string>
     <string name="event_description">Description</string>
     <string name="publish_event">Publish Event</string>
     <string name="add_cover_photo">Add cover photo</string>
@@ -65,7 +65,7 @@
     <string name="nav_profile">Profile</string>
 
     <!-- Profile -->
-    <string name="my_profile">My Profile</string>
+    <string name="my_profile">Profile</string>
     <string name="edit_profile">Edit Profile</string>
     <string name="my_events">My Events</string>
     <string name="notifications">Notifications</string>
@@ -87,6 +87,9 @@
     <string name="reset_link_sent">Reset link sent — check your inbox and spam folder.</string>
 
     <string name="payment_methods">Payment Methods</string>
+
+    <string name="search_events_list">Search events…</string>
+
     <string-array name="event_categories">
         <item>Select category</item>
         <item>Music</item>
@@ -95,6 +98,5 @@
         <item>Weddings</item>
         <item>Sports</item>
     </string-array>
-    <string name="search_events_list">Search events…</string>
 
 </resources>
