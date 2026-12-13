@@ -157,19 +157,6 @@
                         android:text="@string/cat_food"
                         android:textColor="@color/chip_text_unselected"
                         android:textSize="14sp" />
-
-                    <TextView
-                        android:id="@+id/chipWeddings"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/bg_chip_unselected"
-                        android:gravity="center"
-                        android:paddingStart="18dp"
-                        android:paddingEnd="18dp"
-                        android:text="@string/cat_wedding"
-                        android:textColor="@color/chip_text_unselected"
-                        android:textSize="14sp" />
                 
 
                 </LinearLayout>

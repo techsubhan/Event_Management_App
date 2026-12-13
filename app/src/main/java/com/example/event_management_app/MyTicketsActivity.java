@@ -86,6 +86,14 @@ public class MyTicketsActivity extends AppCompatActivity {
         ticketsAdapter = new TicketsAdapter(this, TicketData.getUpcoming());
         rvMyTickets.setAdapter(ticketsAdapter);
         selectTab(true);
+        FirebaseManager.init(this);
+        if (FirebaseManager.isLoggedIn() && !FirebaseManager.ticketsLoadedOnline) {
+            FirebaseManager.loadTicketsOnline((success, message) -> {
+                if (success) {
+                    selectTab(true);
+                }
+            });
+        }
     }
 
     // Switch the tab colours and show / hide the list

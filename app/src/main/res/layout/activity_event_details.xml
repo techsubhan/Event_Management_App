@@ -45,6 +45,25 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/btnFavourite"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="96dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@drawable/bg_date_badge"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingStart="14dp"
+                    android:paddingTop="9dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="9dp"
+                    android:text="♡"
+                    android:textColor="@color/colorAccent"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
                     android:id="@+id/tvPhotoCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -275,10 +294,11 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvGoingCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="1,240"
+                        android:text="0"
                         android:textColor="@color/text_primary"
                         android:textSize="14sp"
                         android:textStyle="bold" />

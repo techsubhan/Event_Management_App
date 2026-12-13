@@ -23,6 +23,7 @@ public class DashboardActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        FirebaseManager.init(this);
         EventData.init(this);
         TicketData.init(this);
         setContentView(R.layout.activity_dashboard);
@@ -43,7 +44,7 @@ public class DashboardActivity extends AppCompatActivity {
                 ? EventData.getAll().get(0) : upcomingAll.get(0);
         android.widget.ImageView imgFeatured = findViewById(R.id.imgFeaturedEvent);
         if (featured.imageUri != null) {
-            imgFeatured.setImageURI(android.net.Uri.parse(featured.imageUri));
+            ImageHelper.load(imgFeatured, featured.imageUri, featured.image);
         } else {
             imgFeatured.setImageResource(featured.image);
         }
@@ -74,8 +75,8 @@ public class DashboardActivity extends AppCompatActivity {
 
         // Category chips -> Events screen with that category selected
         int[] chipIds = {R.id.chipAll, R.id.chipMusic, R.id.chipTech,
-                R.id.chipFood, R.id.chipWeddings};
-        final String[] categories = {"All", "Music", "Tech", "Food", "Weddings"};
+                R.id.chipFood};
+        final String[] categories = {"All", "Music", "Tech", "Food"};
         for (int i = 0; i < chipIds.length; i++) {
             final String category = categories[i];
             findViewById(chipIds[i]).setOnClickListener(new View.OnClickListener() {
@@ -98,6 +99,9 @@ public class DashboardActivity extends AppCompatActivity {
                 intent.putExtra("time", event.time);
                 intent.putExtra("venue", event.venue);
                 intent.putExtra("price", event.price);
+                intent.putExtra("totalSeats", event.totalSeats);
+                intent.putExtra("bookedSeats", event.bookedSeats);
+                intent.putExtra("remoteId", event.remoteId);
                 intent.putExtra("image", event.image);
                 intent.putExtra("imageUri", event.imageUri);
                 intent.putExtra("gallery", event.gallery);
@@ -168,6 +172,19 @@ public class DashboardActivity extends AppCompatActivity {
         View sheetView = getLayoutInflater().inflate(
                 R.layout.bottom_sheet_notifications, null);
         sheet.setContentView(sheetView);
+        int upcomingEvents = 0;
+        for (EventItem e : EventData.getAll()) {
+            if (!EventData.isPastDate(e.date, e.time)) upcomingEvents++;
+        }
+        int upcomingTickets = TicketData.getUpcoming().size();
+        ((TextView) sheetView.findViewById(R.id.tvNotifEventsText)).setText(
+                upcomingEvents + " upcoming events are available in the Events tab. "
+                        + "Book your seats early.");
+        ((TextView) sheetView.findViewById(R.id.tvNotifTicketsText)).setText(
+                upcomingTickets == 0
+                        ? "You have no upcoming tickets yet. Book an event to get your QR ticket."
+                        : "You have " + upcomingTickets
+                                + " upcoming ticket(s) with QR code in My Tickets.");
         sheetView.findViewById(R.id.btnNotificationsClose)
                 .setOnClickListener(new View.OnClickListener() {
                     @Override
@@ -175,6 +192,22 @@ public class DashboardActivity extends AppCompatActivity {
                         sheet.dismiss();
                     }
                 });
+        sheet.getBehavior().setSkipCollapsed(true);
+        sheet.getBehavior().setState(
+                com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED);
         sheet.show();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (FirebaseManager.isLoggedIn() && !FirebaseManager.eventsLoadedOnline) {
+            FirebaseManager.loadEventsOnline((success, message) -> {
+                if (success) {
+                    recreate();
+                }
+            });
+            FirebaseManager.loadTicketsOnline((success, message) -> { });
+        }
     }
 }

@@ -38,7 +38,7 @@ public class UpcomingEventsAdapter extends RecyclerView.Adapter<UpcomingEventsAd
         holder.tvRowTitle.setText(event.title);
         holder.tvRowMeta.setText(event.date + " · " + event.venue);
         if (event.imageUri != null) {
-            holder.imgRowEvent.setImageURI(android.net.Uri.parse(event.imageUri));
+            ImageHelper.load(holder.imgRowEvent, event.imageUri, event.image);
         } else {
             holder.imgRowEvent.setImageResource(event.image);
         }
@@ -54,6 +54,9 @@ public class UpcomingEventsAdapter extends RecyclerView.Adapter<UpcomingEventsAd
                 intent.putExtra("time", event.time);
                 intent.putExtra("venue", event.venue);
                 intent.putExtra("price", event.price);
+                intent.putExtra("totalSeats", event.totalSeats);
+                intent.putExtra("bookedSeats", event.bookedSeats);
+                intent.putExtra("remoteId", event.remoteId);
                 intent.putExtra("image", event.image);
                 intent.putExtra("imageUri", event.imageUri);
                 intent.putExtra("gallery", event.gallery);

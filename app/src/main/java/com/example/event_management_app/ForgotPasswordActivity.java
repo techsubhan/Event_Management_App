@@ -14,6 +14,7 @@ public class ForgotPasswordActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        FirebaseManager.init(this);
         setContentView(R.layout.activity_forgot_password);
 
         final TextView tvResetSent = findViewById(R.id.tvResetSent);
@@ -37,8 +38,17 @@ public class ForgotPasswordActivity extends AppCompatActivity {
                     etEmail.requestFocus();
                     return;
                 }
-                tvResetSent.setText("Reset link sent to " + email);
-                tvResetSent.setVisibility(View.VISIBLE);
+                if (FirebaseManager.isAvailable()) {
+                    FirebaseManager.sendPasswordReset(email, (success, message) -> {
+                        tvResetSent.setText(success
+                                ? "Reset link sent to " + email
+                                : message);
+                        tvResetSent.setVisibility(View.VISIBLE);
+                    });
+                } else {
+                    tvResetSent.setText("Reset link sent to " + email);
+                    tvResetSent.setVisibility(View.VISIBLE);
+                }
             }
         });
 

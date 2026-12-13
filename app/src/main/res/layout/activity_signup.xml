@@ -128,26 +128,30 @@
             android:orientation="horizontal">
 
             <View
+                android:id="@+id/barStrength1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:background="@drawable/bg_strength_on" />
+                android:background="@drawable/bg_strength_off" />
 
             <View
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_marginStart="5dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_strength_on" />
-
-            <View
+                android:id="@+id/barStrength2"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_marginStart="5dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_strength_on" />
+                android:background="@drawable/bg_strength_off" />
 
             <View
+                android:id="@+id/barStrength3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_strength_off" />
+
+            <View
+                android:id="@+id/barStrength4"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_marginStart="5dp"
@@ -157,11 +161,12 @@
         </LinearLayout>
 
         <TextView
+            android:id="@+id/tvPasswordStrength"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="@string/strong_password"
-            android:textColor="@color/success"
+            android:text="Use 8+ characters with small and capital letters, a number and a special character"
+            android:textColor="@color/text_secondary"
             android:textSize="12sp" />
 
         <TextView

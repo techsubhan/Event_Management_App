@@ -19,6 +19,7 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        FirebaseManager.init(this);
         setContentView(R.layout.activity_login);
 
         final EditText etEmail = findViewById(R.id.etEmail);
@@ -58,10 +59,18 @@ public class LoginActivity extends AppCompatActivity {
                 }
 
                 UserData.email = email;
-                Toast.makeText(LoginActivity.this, "Welcome back!", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivity(intent);
+                if (FirebaseManager.isAvailable()) {
+                    FirebaseManager.signIn(email, password, (success, message) -> {
+                        if (success) {
+                            goToDashboard();
+                        } else {
+                            Toast.makeText(LoginActivity.this, message,
+                                    Toast.LENGTH_LONG).show();
+                        }
+                    });
+                } else {
+                    goToDashboard();
+                }
             }
         });
 
@@ -90,5 +99,12 @@ public class LoginActivity extends AppCompatActivity {
                         Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private void goToDashboard() {
+        Toast.makeText(LoginActivity.this, "Welcome back!", Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
     }
 }
