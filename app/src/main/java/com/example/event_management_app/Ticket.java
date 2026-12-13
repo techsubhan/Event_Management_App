@@ -11,6 +11,9 @@ public class Ticket {
     public String guests;
     public int image;
     public String imageUri;
+    public String guestName;
+    public String seatNumbers;
+    public boolean checkedIn;
 
     public Ticket(String eventTitle, String date, String time, String venue,
                   String bookingId, String guests, int image) {

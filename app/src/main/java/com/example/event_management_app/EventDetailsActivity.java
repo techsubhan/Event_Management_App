@@ -42,6 +42,11 @@ public class EventDetailsActivity extends AppCompatActivity {
         final boolean isMine = intent.getBooleanExtra("isMine", false);
         final boolean inviteOnly = intent.getBooleanExtra("inviteOnly", false) || price < 0;
         final boolean eventEnded = EventData.isPastDate(date, time);
+        final int totalSeats = intent.getIntExtra("totalSeats", 100);
+        final int bookedSeats = intent.getIntExtra("bookedSeats", 0);
+        final String remoteId = intent.getStringExtra("remoteId");
+        final int seatsLeft = Math.max(0, totalSeats - bookedSeats);
+        final boolean soldOut = seatsLeft <= 0;
 
         // Photo gallery: swipe left/right to see all photos of the event
         List<String> photos = new ArrayList<>();
@@ -125,6 +130,38 @@ public class EventDetailsActivity extends AppCompatActivity {
             findViewById(R.id.btnFollow).setVisibility(View.GONE);
         }
 
+        // Real people-going count from booked seats
+        ((TextView) findViewById(R.id.tvGoingCount))
+                .setText(String.valueOf(bookedSeats));
+
+        // Real rating from reviews of this event
+        ReviewData.init(this);
+        java.util.List<ReviewData.Review> reviews =
+                ReviewData.getReviews(title, isMine);
+        if (!reviews.isEmpty()) {
+            float sum = 0;
+            for (ReviewData.Review review : reviews) sum += review.stars;
+            ((TextView) findViewById(R.id.tvRating)).setText(
+                    "★ " + String.format(java.util.Locale.US, "%.1f",
+                            sum / reviews.size()));
+            ((TextView) findViewById(R.id.tvReviewsLink)).setText(
+                    " · " + reviews.size() + " reviews ›");
+        }
+
+        // Favourite heart
+        final TextView btnFavourite = findViewById(R.id.btnFavourite);
+        btnFavourite.setText(FavouriteData.isFavourite(this, title) ? "♥" : "♡");
+        btnFavourite.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                boolean now = FavouriteData.toggle(EventDetailsActivity.this, title);
+                btnFavourite.setText(now ? "♥" : "♡");
+                Toast.makeText(EventDetailsActivity.this,
+                        now ? "Added to favourites" : "Removed from favourites",
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
+
         // Share the event on WhatsApp or any other app (free)
         findViewById(R.id.btnShare).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -132,16 +169,8 @@ public class EventDetailsActivity extends AppCompatActivity {
                 String priceLine = inviteOnly ? "Invite Only"
                         : price == 0 ? "Free entry"
                         : "Ticket: Rs " + String.format("%,d", price) + " per person";
-                String text = "You are invited to an event on Event!"
-                        + "\n\n" + title
-                        + "\nDate: " + date + " at " + time
-                        + "\nLocation: " + venue
-                        + "\n" + priceLine
-                        + "\n\nOpen Event app to book your ticket.";
-                Intent share = new Intent(Intent.ACTION_SEND);
-                share.setType("text/plain");
-                share.putExtra(Intent.EXTRA_TEXT, text);
-                startActivity(Intent.createChooser(share, "Share event"));
+                ShareHelper.shareEvent(EventDetailsActivity.this, title, date,
+                        time, venue, priceLine, image, imageUri);
             }
         });
 
@@ -204,6 +233,10 @@ public class EventDetailsActivity extends AppCompatActivity {
             btnBook.setText("Event Ended");
             btnBook.setBackgroundResource(R.drawable.bg_chip_unselected);
             btnBook.setTextColor(getResources().getColor(R.color.text_secondary, null));
+        } else if (soldOut) {
+            btnBook.setText("Sold Out");
+            btnBook.setBackgroundResource(R.drawable.bg_chip_unselected);
+            btnBook.setTextColor(getResources().getColor(R.color.text_secondary, null));
         } else if (inviteOnly) {
             btnBook.setText("Invite Only");
             btnBook.setBackgroundResource(R.drawable.bg_chip_unselected);
@@ -225,6 +258,11 @@ public class EventDetailsActivity extends AppCompatActivity {
                             "This event is invite only", Toast.LENGTH_SHORT).show();
                     return;
                 }
+                if (soldOut) {
+                    Toast.makeText(EventDetailsActivity.this,
+                            "All seats are sold out", Toast.LENGTH_SHORT).show();
+                    return;
+                }
                 Intent booking = new Intent(EventDetailsActivity.this, BookingActivity.class);
                 booking.putExtra("title", title);
                 booking.putExtra("date", date);
@@ -233,6 +271,9 @@ public class EventDetailsActivity extends AppCompatActivity {
                 booking.putExtra("price", price);
                 booking.putExtra("image", image);
                 booking.putExtra("imageUri", imageUri);
+                booking.putExtra("seatsLeft", seatsLeft);
+                booking.putExtra("bookedSeats", bookedSeats);
+                booking.putExtra("remoteId", remoteId);
                 startActivity(booking);
             }
         });

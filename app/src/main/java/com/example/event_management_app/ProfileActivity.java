@@ -31,6 +31,19 @@ public class ProfileActivity extends AppCompatActivity {
             }
         });
 
+        // Profile photo: tap the photo to change it
+        findViewById(R.id.imgProfile).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                pick.setType("image/*");
+                pick.addCategory(Intent.CATEGORY_OPENABLE);
+                pick.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+                startActivityForResult(pick, 55);
+            }
+        });
+
         // Menu rows
         findViewById(R.id.menuMyEvents).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -55,6 +68,9 @@ public class ProfileActivity extends AppCompatActivity {
                                 finalSheet.dismiss();
                             }
                         });
+                sheet.getBehavior().setSkipCollapsed(true);
+                sheet.getBehavior().setState(
+                        com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED);
                 sheet.show();
             }
         });
@@ -76,6 +92,8 @@ public class ProfileActivity extends AppCompatActivity {
         findViewById(R.id.menuLogOut).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                FirebaseManager.init(ProfileActivity.this);
+                FirebaseManager.signOut();
                 Intent intent = new Intent(ProfileActivity.this, LoginActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
@@ -122,5 +140,30 @@ public class ProfileActivity extends AppCompatActivity {
         TextView tvUserEmail = findViewById(R.id.tvUserEmail);
         tvUserName.setText(UserData.name);
         tvUserEmail.setText(UserData.email);
+        String photo = getSharedPreferences("event_profile", MODE_PRIVATE)
+                .getString("photoUri", null);
+        if (photo != null) {
+            ImageHelper.load((android.widget.ImageView) findViewById(R.id.imgProfile),
+                    photo, R.drawable.photo_neon_nights);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 55 && resultCode == RESULT_OK && data != null
+                && data.getData() != null) {
+            try {
+                getContentResolver().takePersistableUriPermission(data.getData(),
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            } catch (Exception e) {
+                // Photo may not survive restart; still show it now.
+            }
+            getSharedPreferences("event_profile", MODE_PRIVATE).edit()
+                    .putString("photoUri", data.getData().toString()).apply();
+            ImageHelper.load((android.widget.ImageView) findViewById(R.id.imgProfile),
+                    data.getData().toString(), R.drawable.photo_neon_nights);
+            Toast.makeText(this, "Profile photo updated", Toast.LENGTH_SHORT).show();
+        }
     }
 }

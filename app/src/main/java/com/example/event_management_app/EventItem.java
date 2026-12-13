@@ -18,6 +18,14 @@ public class EventItem {
     public boolean inviteOnly; // true = only invited people can come, no booking
     public java.util.List<String> imageUris = new java.util.ArrayList<>(); // photos picked by user
     public int[] gallery = new int[0]; // extra built-in photos shown in details
+    public String remoteId;  // online database id, null if only on this phone
+    public String ownerId;   // online account id of the person who made it
+    public int totalSeats = 100;  // total seats for this event
+    public int bookedSeats = 0;   // seats already booked
+
+    public int seatsLeft() {
+        return Math.max(0, totalSeats - bookedSeats);
+    }
 
     public EventItem(String title, String category, String date, String time,
                      String venue, int price, int image) {

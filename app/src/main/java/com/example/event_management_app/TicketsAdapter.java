@@ -45,7 +45,7 @@ public class TicketsAdapter extends RecyclerView.Adapter<TicketsAdapter.ViewHold
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         final Ticket ticket = tickets.get(position);
         if (ticket.imageUri != null) {
-            holder.imgTicketEvent.setImageURI(Uri.parse(ticket.imageUri));
+            ImageHelper.load(holder.imgTicketEvent, ticket.imageUri, ticket.image);
         } else {
             holder.imgTicketEvent.setImageResource(ticket.image);
         }
@@ -89,7 +89,7 @@ public class TicketsAdapter extends RecyclerView.Adapter<TicketsAdapter.ViewHold
 
         ImageView imgSheetTicket = sheetView.findViewById(R.id.imgSheetTicket);
         if (ticket.imageUri != null) {
-            imgSheetTicket.setImageURI(Uri.parse(ticket.imageUri));
+            ImageHelper.load(imgSheetTicket, ticket.imageUri, ticket.image);
         } else {
             imgSheetTicket.setImageResource(ticket.image);
         }
@@ -104,7 +104,11 @@ public class TicketsAdapter extends RecyclerView.Adapter<TicketsAdapter.ViewHold
         ((TextView) sheetView.findViewById(R.id.tvSheetBookingId))
                 .setText(ticket.bookingId);
         ((TextView) sheetView.findViewById(R.id.tvSheetGuests))
-                .setText(ticket.guests);
+                .setText(ticket.guests
+                        + (ticket.guestName == null || ticket.guestName.isEmpty()
+                                ? "" : "  ·  " + ticket.guestName)
+                        + (ticket.seatNumbers == null || ticket.seatNumbers.isEmpty()
+                                ? "" : "  ·  Seats " + ticket.seatNumbers));
 
         android.graphics.Bitmap qr = QrCode.make(
                 ticket.bookingId + " | " + ticket.eventTitle, 330);
@@ -124,6 +128,27 @@ public class TicketsAdapter extends RecyclerView.Adapter<TicketsAdapter.ViewHold
                                     "https://www.google.com/maps/search/?api=1&query="
                                             + Uri.encode(ticket.venue))));
                         }
+                    }
+                });
+
+        sheetView.findViewById(R.id.btnSheetShareReceipt)
+                .setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        String receipt = "Event Ticket Receipt"
+                                + "\n\nEvent: " + ticket.eventTitle
+                                + "\nDate: " + ticket.date + " at " + ticket.time
+                                + "\nVenue: " + ticket.venue
+                                + "\nGuest: " + (ticket.guestName == null
+                                        ? "" : ticket.guestName)
+                                + "\nSeats: " + (ticket.seatNumbers == null
+                                        ? ticket.guests : ticket.seatNumbers)
+                                + "\nBooking ID: " + ticket.bookingId;
+                        Intent share = new Intent(Intent.ACTION_SEND);
+                        share.setType("text/plain");
+                        share.putExtra(Intent.EXTRA_TEXT, receipt);
+                        context.startActivity(
+                                Intent.createChooser(share, "Share receipt"));
                     }
                 });
 

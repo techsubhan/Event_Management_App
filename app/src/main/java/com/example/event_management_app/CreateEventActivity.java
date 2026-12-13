@@ -65,6 +65,7 @@ public class CreateEventActivity extends AppCompatActivity {
         final EditText etEventTitle = findViewById(R.id.etEventTitle);
         final EditText etEventVenue = findViewById(R.id.etEventVenue);
         final EditText etEventPrice = findViewById(R.id.etEventPrice);
+        final EditText etEventSeats = findViewById(R.id.etEventSeats);
         final EditText etEventDescription = findViewById(R.id.etEventDescription);
         etEventDate = findViewById(R.id.etEventDate);
         etEventTime = findViewById(R.id.etEventTime);
@@ -149,6 +150,7 @@ public class CreateEventActivity extends AppCompatActivity {
             etEventPrice.setText(editingEvent.price > 0
                     ? String.valueOf(editingEvent.price) : "");
             etEventDescription.setText(editingEvent.description);
+            etEventSeats.setText(String.valueOf(editingEvent.totalSeats));
             selectedPhotoUri = editingEvent.imageUri;
             selectedPhotoUris.clear();
             selectedPhotoUris.addAll(editingEvent.imageUris);
@@ -217,6 +219,19 @@ public class CreateEventActivity extends AppCompatActivity {
                     }
                 }
 
+                int totalSeats = 100;
+                String seatsText = etEventSeats.getText().toString().trim();
+                if (!seatsText.isEmpty()) {
+                    try {
+                        totalSeats = Integer.parseInt(seatsText);
+                        if (totalSeats < 1) totalSeats = 100;
+                    } catch (NumberFormatException e) {
+                        etEventSeats.setError("Please enter seats in numbers");
+                        etEventSeats.requestFocus();
+                        return;
+                    }
+                }
+
                 if (editingEvent != null) {
                     editingEvent.title = title;
                     editingEvent.category = category;
@@ -224,6 +239,7 @@ public class CreateEventActivity extends AppCompatActivity {
                     editingEvent.time = time;
                     editingEvent.venue = venue;
                     editingEvent.price = price;
+                    editingEvent.totalSeats = totalSeats;
                     editingEvent.imageUri = selectedPhotoUri;
                     editingEvent.imageUris = new java.util.ArrayList<>(selectedPhotoUris);
                     editingEvent.inviteOnly = ((android.widget.CheckBox)
@@ -248,6 +264,7 @@ public class CreateEventActivity extends AppCompatActivity {
                     event.description = description;
                 }
                 event.organiser = UserData.name;
+                event.totalSeats = totalSeats;
                 EventData.addEvent(event);
 
                 Toast.makeText(CreateEventActivity.this,
@@ -266,7 +283,7 @@ public class CreateEventActivity extends AppCompatActivity {
         ImageView imgCoverPhoto = findViewById(R.id.imgCoverPhoto);
         if (!selectedPhotoUris.isEmpty()) {
             imgCoverPhoto.setVisibility(android.view.View.VISIBLE);
-            imgCoverPhoto.setImageURI(Uri.parse(selectedPhotoUris.get(0)));
+            ImageHelper.load(imgCoverPhoto, selectedPhotoUris.get(0), R.drawable.photo_neon_nights);
         }
         android.widget.LinearLayout llThumbnails = findViewById(R.id.llThumbnails);
         llThumbnails.removeAllViews();
@@ -279,7 +296,7 @@ public class CreateEventActivity extends AppCompatActivity {
             params.setMarginEnd(margin);
             thumb.setLayoutParams(params);
             thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            thumb.setImageURI(Uri.parse(uri));
+            ImageHelper.load(thumb, uri, R.drawable.photo_neon_nights);
             llThumbnails.addView(thumb);
         }
         android.widget.TextView tvPhotoHint = findViewById(R.id.tvPhotoHint);

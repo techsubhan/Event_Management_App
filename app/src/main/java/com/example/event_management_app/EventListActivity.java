@@ -54,10 +54,10 @@ public class EventListActivity extends AppCompatActivity {
                 findViewById(R.id.chipMusic),
                 findViewById(R.id.chipTech),
                 findViewById(R.id.chipFood),
-                findViewById(R.id.chipWeddings),
-                findViewById(R.id.chipSports)
+                findViewById(R.id.chipSports),
+                findViewById(R.id.chipFavourites)
         };
-        final String[] categories = {"All", "Music", "Tech", "Food", "Weddings", "Sports"};
+        final String[] categories = {"All", "Music", "Tech", "Food", "Sports", "Favourites"};
         for (int i = 0; i < chips.length; i++) {
             final int index = i;
             chips[i].setOnClickListener(new View.OnClickListener() {
@@ -153,6 +153,14 @@ public class EventListActivity extends AppCompatActivity {
         super.onResume();
         // Refresh the list, for example after creating a new event
         applyFilter();
+        FirebaseManager.init(this);
+        if (FirebaseManager.isLoggedIn() && !FirebaseManager.eventsLoadedOnline) {
+            FirebaseManager.loadEventsOnline((success, message) -> {
+                if (success) {
+                    applyFilter();
+                }
+            });
+        }
     }
 
     // Make the selected chip coral and the others grey.
@@ -209,7 +217,9 @@ public class EventListActivity extends AppCompatActivity {
         List<EventItem> result = new ArrayList<>();
         for (EventItem event : EventData.getAll()) {
             boolean categoryOk = selectedCategory.equals("All")
-                    || event.category.equals(selectedCategory);
+                    || event.category.equals(selectedCategory)
+                    || (selectedCategory.equals("Favourites")
+                            && FavouriteData.isFavourite(this, event.title));
             boolean searchOk = searchText.isEmpty()
                     || event.title.toLowerCase().contains(searchText)
                     || event.venue.toLowerCase().contains(searchText)
