@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#101827</color>
+    <color name="surface">#1B2740</color>
+    <color name="input_background">#1B2740</color>
+    <color name="stroke">#2C3A55</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B9C4D6</color>
+    <color name="text_hint">#8A97AC</color>
+    <color name="chip_text_unselected">#B9C4D6</color>
+</resources>

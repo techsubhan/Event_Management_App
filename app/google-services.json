@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "985734007275",
+    "project_id": "event-b56eb",
+    "storage_bucket": "event-b56eb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:985734007275:android:8ec8ee44df23fe571871ae",
+        "android_client_info": {
+          "package_name": "com.example.event_management_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAyic_eskE1m_cS9myk2VJhoaLXFYa2hg4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
