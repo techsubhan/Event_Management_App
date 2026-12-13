@@ -19,7 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-// Online database (Firebase, free plan).
+
 // - Login with email and password (password is kept safe by Google).
 // - Published events are saved online, so every user sees them.
 // - Tickets are saved under the user's own account only.
